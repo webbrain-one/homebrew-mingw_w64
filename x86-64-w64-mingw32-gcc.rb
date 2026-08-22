@@ -186,6 +186,10 @@ class X8664W64Mingw32Gcc < Formula
   end
 
   test do
+    (testpath/"hello.c").write "#include <stdio.h>\nint main(void) { printf(\"Hello, World!\"); return 0; }\n"
+    system "#{bin}/x86_64-w64-mingw32-gcc", "-o", "#{testpath}/hello.exe", "#{testpath}/hello.c"
+    assert (testpath/"hello.exe").exist?
+    assert_equal "MZ", File.binread("#{testpath}/hello.exe", 2)
     assert_match version.to_s, shell_output("#{bin}/x86_64-w64-mingw32-gcc --version")
   end
 end

@@ -41,6 +41,10 @@ class X8664W64Mingw32Binutils < Formula
   end
 
   test do
+    (testpath/"test.s").write ".globl test_main\ntest_main:\n    xorl %eax, %eax\n    ret\n"
+    system "#{bin}/x86_64-w64-mingw32-as", "-o", "#{testpath}/test.o", "#{testpath}/test.s"
+    assert (testpath/"test.o").exist?
+    assert_match "test_main", shell_output("#{bin}/x86_64-w64-mingw32-objdump -t #{testpath}/test.o")
     assert_match version.to_s, shell_output("#{bin}/x86_64-w64-mingw32-ld --version")
   end
 end
